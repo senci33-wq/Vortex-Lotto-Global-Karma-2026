@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vortex Lotto · Global Karma 2026 – Digitale Visitenkarte</title>
+  <style>
+    :root {
+      --bg-dark: #060a17;
+      --card-bg: rgba(16, 24, 48, 0.85);
+      --border: rgba(148, 163, 184, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-blue: #38bdf8;
+      --accent-purple: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #1e2952 0%, #0b1124 45%, #060a17 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(12px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #ff4d4d, #fbbf24, #34d399, #38bdf8, #818cf8);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .logo-svg {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #e0f2fe;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.12), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 1.05rem;
+      color: #6ee7b7;
+      margin-bottom: 4px;
+    }
+
+    .highlight-box span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .qr-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .qr-frame img {
+      display: block;
+      width: 156px;
+      height: 156px;
+    }
+
+    .qr-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #0284c7, #4f46e5);
+      border: none;
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #0369a1, #4338ca);
+    }
+
+    .footer {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #10b981;
+      color: #022c22;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="logo-wrap">
+      <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Vortex Lotto Karma Logo">
+        <defs>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#38bdf8" />
+            <stop offset="55%" stop-color="#4f46e5" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </radialGradient>
+        </defs>
+        <rect width="100" height="100" rx="22" fill="url(#bgGrad)" />
+        <path d="M50 20 C72 20, 82 38, 72 56 C64 70, 42 74, 30 62 C20 52, 24 34, 38 28 C48 24, 58 30, 58 40 C58 48, 50 54, 44 50"
+              fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" />
+        <circle cx="50" cy="48" r="5" fill="#fbbf24" />
+      </svg>
+    </div>
+
+    <h1>VORTEX LOTTO KARMA</h1>
+    <p class="subtitle">Dein Lottozahlen-Generator mit echtem Quanten-Zufall &amp; Herz!</p>
+    <div class="badge">100 % kostenlos · werbefrei · kein Glücksspiel</div>
+
+    <div class="highlight-box">
+      <strong>800 Karma-Projekte für den guten Zweck</strong>
+      <span>Gemeinnützige Organisationen aus Augsburg, Deutschland &amp; der ganzen Welt direkt entdecken.</span>
+    </div>
+
+    <div class="qr-section">
+      <div class="qr-frame">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&margin=4&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dde.vortex.lottokarma2026"
+          alt="QR-Code zum Google Play Store"
+        />
+      </div>
+      <div class="qr-label">Scannen &amp; Gutes tun!</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=de.vortex.lottokarma2026" target="_blank" rel="noopener">
+        ▶ Google Play Store öffnen
+      </a>
+      <a class="btn" href="https://www.youtube.com/@vortex_kosmos_flyer" target="_blank" rel="noopener">
+        📺 YouTube (@vortex_kosmos_flyer)
+      </a>
+      <a class="btn" href="mailto:vortex.lotto.feedback@gmail.com">
+        ✉ vortex.lotto.feedback@gmail.com
+      </a>
+      <button class="btn" type="button" onclick="downloadVCard()">
+        👤 Kontakt speichern (.vcf)
+      </button>
+      <button class="btn" type="button" onclick="shareCard()">
+        🔗 Link teilen / kopieren
+      </button>
+    </div>
+
+    <div class="footer">Vortex Lotto · Global Karma 2026 · Augsburg &amp; weltweit</div>
+  </main>
+
+  <div id="toast" class="toast">Erledigt!</div>
+
+  <script>
+    const APP_URL = "https://play.google.com/store/apps/details?id=de.vortex.lottokarma2026";
+    const EMAIL = "vortex.lotto.feedback@gmail.com";
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2500);
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "FN:Vortex Lotto Karma",
+        "ORG:Vortex Lotto · Global Karma 2026",
+        "TITLE:Non-Profit App-Projekt",
+        "EMAIL:" + EMAIL,
+        "URL:" + APP_URL,
+        "NOTE:Kostenloser Lottozahlen-Generator mit echtem Quanten-Zufall & 800 Karma-Projekten für den guten Zweck. YouTube: @vortex_kosmos_flyer",
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Vortex-Lotto-Karma.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Kontaktkarte (.vcf) geladen!");
+    }
+
+    async function shareCard() {
+      const shareData = {
+        title: "Vortex Lotto · Global Karma 2026",
+        text: "Entdecke Vortex Lotto · Global Karma 2026 – echter Quanten-Zufall & 800 Karma-Projekte für den guten Zweck:",
+        url: APP_URL
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (err) {
+          // Abgebrochen oder Fallback
+        }
+      }
+
+      try {
+        await navigator.clipboard.writeText(APP_URL);
+        showToast("Play-Store-Link kopiert!");
+      } catch (err) {
+        showToast("Link: " + APP_URL);
+      }
+    }
+  </script>
+</body>
+</html>
